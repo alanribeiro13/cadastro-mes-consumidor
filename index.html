@@ -4,6 +4,24 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Registro UnicoPag</title>
+  
+  <!-- MUDANÇA 1: PIXEL DO FACEBOOK (BASE CODE) -->
+  <script>
+    !function(f,b,e,v,n,t,s)
+    {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+    n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+    if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+    n.queue=[];t=b.createElement(e);t.async=!0;
+    t.src=v;s=b.getElementsByTagName(e)[0];
+    s.parentNode.insertBefore(t,s)}(window, document,'script',
+    'https://connect.facebook.net/en_US/fbevents.js');
+    
+    // SUBSTITUA 'SEU_ID_AQUI' PELO NÚMERO DO SEU PIXEL
+    fbq('init', '1954182715000024'); 
+    fbq('track', 'PageView');
+  </script>
+  <!-- FIM DO PIXEL -->
+
   <style>
     :root {
       --up-blue: #002D72;
@@ -40,7 +58,6 @@
 
     .logo { height: 28px; margin-bottom: 25px; }
 
-    /* Progress Bar */
     .progress-container {
       height: 4px;
       background: #f1f5f9;
@@ -68,7 +85,6 @@
     h2 { font-size: 22px; color: var(--up-blue); margin: 0 0 10px 0; font-weight: 800; }
     p { font-size: 14px; color: var(--up-gray); margin: 0 0 25px 0; }
 
-    /* Inputs */
     .field { text-align: left; margin-bottom: 20px; }
     label { display: block; font-size: 12px; font-weight: 700; color: #475569; margin-bottom: 8px; }
     input, select {
@@ -86,7 +102,6 @@
     }
     input:focus, select:focus { border-color: var(--up-blue); background: #fff; }
 
-    /* Button */
     .btn {
       width: 100%;
       background: var(--up-red);
@@ -103,7 +118,6 @@
     .btn:hover { transform: translateY(-2px); background: #c01818; }
     .btn:disabled { background: #cbd5e1; box-shadow: none; cursor: not-allowed; }
 
-    /* States */
     .step { display: none; }
     .step.active { display: block; animation: fadeIn 0.4s ease; }
     @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
@@ -131,7 +145,6 @@
     <div class="progress-container"><div class="progress-bar" id="progress"></div></div>
 
     <form id="leadForm">
-      <!-- Passo 1 -->
       <div class="step active" id="s1">
         <span class="step-tag">Passo 1 de 3</span>
         <h2>Vamos começar?</h2>
@@ -147,7 +160,6 @@
         <button type="button" class="btn" onclick="window.go(2)">Continuar</button>
       </div>
 
-      <!-- Passo 2 -->
       <div class="step" id="s2">
         <span class="step-tag">Passo 2 de 3</span>
         <h2>Sobre o negócio</h2>
@@ -168,7 +180,6 @@
         <button type="button" class="btn" onclick="window.go(3)">Continuar</button>
       </div>
 
-      <!-- Passo 3 -->
       <div class="step" id="s3">
         <span class="step-tag">Passo 3 de 3</span>
         <h2>Quase lá!</h2>
@@ -240,6 +251,11 @@
       mode: 'no-cors',
       body: JSON.stringify(data)
     }).then(() => {
+      // MUDANÇA 2: DISPARA O EVENTO DE LEAD NO FACEBOOK
+      if(typeof fbq !== 'undefined') {
+        fbq('track', 'Lead');
+      }
+      
       document.getElementById('flow').style.display = 'none';
       document.getElementById('success').style.display = 'block';
     }).catch(() => {
